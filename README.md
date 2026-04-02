@@ -1,11 +1,11 @@
 # MeshRelay ATAK Plugin
 
-MeshRelay PTT is a push-to-talk communications plugin for [ATAK](https://tak.gov) that provides secure voice, text messaging, and channel management directly within the ATAK interface.
+MeshRelay PTT is a push-to-talk communications plugin for [ATAK](https://tak.gov) that provides secure voice, text messaging, and channel management directly within the ATAK interface. Fully interoperable with the MeshRelay standalone Android app.
 
 ## Features
 
 ### Voice Communications
-- Push-to-Talk with Opus codec audio (32kHz mono)
+- Push-to-Talk with raw PCM audio (32kHz mono 16-bit)
 - Broadcast, Direct Talk, and Group Talk modes
 - Dual Watch — monitor and transmit on two channels simultaneously
 - Full-duplex audio with echo suppression
