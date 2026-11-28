@@ -1,0 +1,30 @@
+# APK-only repository: README, licence, privacy note, notices and screenshots.
+# PRIVACY.txt and NOTICE.txt are the plain-text copies the plugin shows under
+# Settings > About MeshRelay (byte-identical to its assets).
+# APKs are published as release assets only, never committed.
+
+# Ignore everything
+*
+
+# Except these
+!.gitignore
+!README.md
+!LICENSE
+!LICENSE.txt
+!NOTICE.md
+!NOTICE.txt
+!PRIVACY.md
+!PRIVACY.txt
+!THIRD_PARTY_LICENSES.txt
+!docs/
+!docs/screenshots/
+!docs/screenshots/*.png
+
+# Never commit, even if allowlisted above
+*.apk
+*.aab
+*.keystore
+*.jks
+keystore.properties
+local.properties
+.DS_Store

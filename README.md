@@ -1,80 +1,156 @@
 # MeshRelay ATAK Plugin
 
-MeshRelay PTT is a push-to-talk communications plugin for [ATAK](https://tak.gov) that provides secure voice and channel management directly within the ATAK interface. Fully interoperable with the MeshRelay standalone Android app and server.
+The MeshRelay ATAK Plugin is a push-to-talk plugin for [ATAK](https://tak.gov). It puts MeshRelay voice channels inside the ATAK screen, with its own connection to a MeshRelay server, to other MeshRelay users on the local network, or directly to MeshRelay phones in range, so you can talk without leaving the map.
 
-## Features
+It is part of the MeshRelay family:
 
-### Voice Communications
-- Push-to-Talk with native 16 kHz Opus audio (interoperable with the MeshRelay app and server)
-- Broadcast, Direct Talk, and Group Talk modes
-- Dual Watch — monitor and transmit on two channels simultaneously
-- Per-sender mixing so simultaneous talkers stay clear, with a jitter buffer for unstable networks
-- Full-duplex audio with echo suppression
-- Bluetooth and USB audio device support
+- **[MeshRelay app](https://github.com/RyanR3/MeshRelay)**: the Android push-to-talk app.
+- **[MeshRelay Server](https://github.com/RyanR3/MeshRelayServer)**: the server that links phones, dispatch consoles and radio bridges (open source, AGPL-3.0).
+- **MeshRelay ATAK Plugin** (this repository): a complete MeshRelay client inside ATAK, with its own sign-in. It does not need the MeshRelay app.
+- **[MeshRelay Lite](https://github.com/RyanR3/MeshRelayLite)**: a smaller ATAK plugin that has no connection of its own and instead controls the MeshRelay app on the same phone.
 
-### PTT Feedback Tones
-- Local tones for floor granted, floor denied, channel busy, PTT released, and connection lost/restored
-- Multicast presence tones when another user joins or leaves the mesh
-- In-app tone volume (Low / Mid / Full) plus an on/off toggle, independent of system volume
-- Incoming voice begins silently — no beep when another user talks
+Use one plugin or the other, not both: see [Known limits](#known-limits).
 
-### Channel Management
-- Multiple PTT channels with independent addressing
-- Custom channel naming and color coding
-- Per-channel encryption toggle
-- Dynamic mutual-aid channels from server
-- Create and disband ad-hoc group channels
-- Always-listen channel monitoring with correct per-channel attribution
-- Broadcast (single-talker, listen-only) channel enforcement
+## Download
 
-### Encryption & Security
-- AES-256 encryption with SHA-256 key derivation
-- Per-channel encryption control
-- Server authentication with username/password
+**Latest release: [V3.3](https://github.com/RyanR3/MeshRelayTAK/releases/latest)** (plugin version 1.2). There is one APK per ATAK version. Install the one that matches the ATAK on the phone:
 
-### Network Modes
-- **Multicast** — LAN-based communication for local networks
-- **Server** — UDP relay for NAT traversal and internet connectivity, with automatic reconnect and liveness detection
-- RTP-aligned audio for interoperability with the MeshRelay app/server
-- Network interface selection (Auto, ZeroTier, WiFi, VPN)
+| Plugin APK | ATAK version |
+|---|---|
+| `ATAK-Plugin-MeshRelay-1.2--5.6.0-civ-release.apk` | ATAK-CIV **5.6.x** |
+| `ATAK-Plugin-MeshRelay-1.2--5.7.0-civ-release.apk` | ATAK-CIV **5.7.x** |
+| `ATAK-Plugin-MeshRelay-1.2--5.8.0-civ-release.apk` | ATAK-CIV **5.8.x** |
 
-### Hardware Support
-- Hardware PTT button with configurable key mapping (works in the background / screen off via the accessibility service)
-- USB-C / Falcom and Samsung XCover PTT key support
-- Floating on-screen PTT button overlay
-- Coexists with the MeshRelay standalone app — the plugin and app yield the hardware PTT key to whichever is in the foreground
-- Android 14+ accessibility service compatibility
-
-### MCX (In Progress)
-Groundwork for MCX-style operation is landing incrementally alongside the app and server: RTP-aligned audio, talk-floor control, and group types. Not everything is wired end-to-end yet; more will follow in upcoming releases.
-
-> **Note:** Text messaging has been removed from the plugin — ATAK's own chat / DM handles messaging, so the duplicate feature was retired.
-
-### Radio Channels on the Map
-- A radio (LMR) channel bridged by the MeshRelay server can appear in ATAK as a map marker
-- Tap the marker and press play in its radial menu to listen in the background; press stop to end
-- The marker shows "(listening)" and a blue ring pulses around it while audio is coming through
-- Listen-only, through your MeshRelay sign-in; needs a MeshRelay server that publishes radio channel markers
-
-### Plugin Window
-- Minimize (-) hides the window and keeps MeshRelay running; X turns MeshRelay off (asks first if you are listening to a radio channel)
-- QR sign-in: scan the one-time code from the server dashboard; the plugin keeps the device key the server issues, so it stays signed in
+All three are signed release builds from the tak.gov third-party plugin pipeline.
 
 ## Requirements
 
-- ATAK 5.6, 5.7 or 5.8 CIV (official tak.gov / Play Store build)
-- One APK per ATAK version: install the one that matches your ATAK
+- **Official ATAK-CIV 5.6, 5.7 or 5.8**, from the Google Play Store or tak.gov. The plugin is tak.gov-signed, so it loads only on official ATAK builds. It will not load on a developer (SDK) build of ATAK.
+- For server features (sign-in, server and agency channels, always-listen, ad-hoc groups, unit status, emergencies, history, radio channels on the map): a [MeshRelay Server](https://github.com/RyanR3/MeshRelayServer) account, run by your agency or hosted for it by R3 Systems.
+- Without a server, the plugin can still talk to other MeshRelay users on the same Wi-Fi or LAN, or to MeshRelay phones in range over Wi-Fi Direct.
+- For Wi-Fi Direct and Automatic modes: Google Play services on the phone.
 
-## Installation
+## Install
 
-1. Download the APK for your ATAK version from [Releases](https://github.com/RyanR3/MeshRelayTAK/releases) (current: V3.2, plugin 1.1)
-   - ATAK 5.6: `ATAK-Plugin-MeshRelay-1.1--5.6.0-civ-release.apk`
-   - ATAK 5.7: `ATAK-Plugin-MeshRelay-1.1--5.7.0-civ-release.apk`
-   - ATAK 5.8: `ATAK-Plugin-MeshRelay-1.1--5.8.0-civ-release.apk`
-2. Sideload the plugin APK or import via ATAK plugin manager
-3. Load and enable the MeshRelay plugin in ATAK (Plugins)
+1. Download the APK for your ATAK version (see the table above) on the phone.
+2. Open the file to install it. If Android asks, allow your browser or file manager to install unknown apps. Your MDM can also deploy it.
+3. In ATAK, open **Plugins** and load **MeshRelay** if it is not loaded automatically. The MeshRelay button appears on the ATAK toolbar.
+4. Open MeshRelay from the toolbar, then Settings, and choose a connection mode. For a server, scan the one-time QR code from your server's dashboard, or enter the server address, your username and password.
 
-## Related
+**Updating:** install the new APK over the old one. Each ATAK version's build has its own version code, so an MDM such as Samsung Knox accepts it as an update.
 
-- [MeshRelay Standalone App](https://github.com/RyanR3/MeshRelay) — Android standalone PTT app
-- [MeshRelay Server](https://github.com/RyanR3/MeshRelayServer) — Go server for relay mode
+**Starting with ATAK:** if you leave MeshRelay running (you did not turn it off with X), it starts again with ATAK, without opening its window. X turns MeshRelay off until you open it again.
+
+## Features
+
+### Connection modes
+- **Server**: through a MeshRelay server over the internet, with secure sign-in and automatic reconnect, also when the first connection fails.
+- **Local network**: directly between MeshRelay users on the same Wi-Fi or LAN (multicast).
+- **Wi-Fi Direct**: phone to phone over Bluetooth and Wi-Fi with no network, using Google Nearby Connections. Phones relay for each other. Needs Google Play services.
+- **Automatic**: the server (when one is set up and reachable), the local network and Wi-Fi Direct at once. Each transmission plays once, whichever way it arrives.
+
+### Network
+- **Network interface** (Settings): choose which network the local-network mode uses: Auto (recommended), ZeroTier, Wi-Fi or VPN. Auto picks one by itself; the others are for phones on more than one network at once.
+- **Network panel** on the main screen: the name of the Wi-Fi network the phone is on, the phone's Wi-Fi IP address, and how many MeshRelay users are active. It shows "--" when the phone is not on Wi-Fi.
+
+### Voice
+- Push-to-talk with 16 kHz Opus audio, interoperable with the MeshRelay app and server.
+- Direct Talk to one user.
+- Dual Watch: listen to two channels and talk on either, with the server and on the local network.
+- Always listen: hear other channels whatever channel is selected, each transmission labelled with its own channel (server mode).
+- Selected channel priority (on by default): while your selected channel has traffic it plays alone, and always-listen, radio and Dual Watch B audio waits until it has been quiet for a moment.
+- Mixing of simultaneous talkers, a jitter buffer and reordering for unstable networks.
+- Full Duplex option.
+- Loudspeaker or earpiece, and Bluetooth and USB audio devices.
+
+### Audio behaviour
+- No call mode: received audio plays without switching the phone into a phone call, so ATAK's own sounds and your media volume are left alone. A Bluetooth headset's microphone link is opened only while you transmit.
+- Local tones for floor granted, floor denied, channel busy, queued (keep talking: the server records your transmission and plays it after the current talker), PTT released, and connection lost and restored.
+- Presence tones when another user joins or leaves the local network or Wi-Fi Direct.
+- Tone volume (Low, Mid, Full) and an on/off switch, separate from the system volume.
+
+### Channels
+- Several channels, each with its own name, colour and encryption setting.
+- Agency and mutual-aid channels from the server, with the names your agency gives them.
+- Ad-hoc groups: create a group with chosen members, accept or decline invitations, and remove groups (a group you created is deleted for all members).
+- Listen-only channels (broadcast channels, where only the broadcaster talks, and the server's EMERGENCY channel) are marked, and the plugin does not transmit on them.
+- History: recent transmissions on a channel, with transcripts when your agency has transcription on, and replay. When the server's history is not available, the plugin shows what this phone heard.
+
+### Dispatch and emergencies (server mode)
+- Unit status (Available, Busy, En route, On scene, Out of service), shown to dispatch. Busy and Out of service mute channel audio; Direct Talk and emergencies still come through.
+- Raise an emergency: Status, then EMERGENCY, opens a 3-second red countdown that you can cancel. The alert carries your position from ATAK's own marker.
+- Optional open mic after an emergency, so dispatch can hear what is happening. It is never opened on a radio or bridge channel (100 and up) or in Direct Talk.
+- An EMERGENCY hardware button can open the same countdown, only while ATAK is in front. It never sends without the countdown.
+- Emergency alerts from others: an alert tone and a dialog with Locate, which moves the map to the caller's position when the alert includes one.
+
+### Radio channels on the map
+- A radio (LMR) channel bridged by the MeshRelay server can appear in ATAK as a map marker.
+- Tap the marker and press play in its radial menu to listen in the background; press stop to end.
+- The marker shows "(listening)" and a blue ring pulses around it while audio is coming through.
+- Listen-only, through your MeshRelay sign-in. Play is offered only on markers from the server you are signed in to.
+
+### Hardware PTT buttons
+- Headset and Falcom-style media buttons, volume keys, the Samsung XCover key, rugged-phone and accessory PTT buttons that send vendor PTT broadcasts, and the Klein USB shoulder mic (read directly over USB for true press-and-hold).
+- Several buttons per role: general PTT, Dual Watch channel A and B, and EMERGENCY.
+- Works in the background and with the screen off. Volume keys and other phone keys need the optional accessibility service. Headset media buttons, vendor PTT buttons and the Klein USB mic do not, and the Samsung XCover key can instead be given to MeshRelay in the phone's XCover button setting.
+- Button diagnostics shows what each button sends, without transmitting.
+- Works alongside the MeshRelay app: while ATAK is in front the plugin handles the buttons. When ATAK is not in front, the plugin leaves the buttons to the MeshRelay app if the app is installed; without the app, the plugin keeps handling them.
+- Floating on-screen PTT button.
+
+### Security
+- AES-256 channel encryption, with key sharing by QR code and key groups.
+- Secure sign-in to the server, with the server's identity checked on every connection.
+- QR sign-in: scan the one-time code from the server dashboard; the plugin keeps the device key the server issues.
+- Your password, device key and channel keys are stored encrypted on the phone, never in plain storage. If the phone's encrypted storage cannot be opened, they are not saved: the password lasts until ATAK closes and you sign in again the next time.
+
+### Plugin window
+- Minimize (-) hides the window and keeps MeshRelay running.
+- X turns MeshRelay off, and asks first if you are listening to a radio channel.
+
+Text messaging is not part of the plugin: use ATAK's own chat.
+
+## Known limits
+
+- **Wi-Fi Direct has no floor control.** Without a server nothing stops two people talking at once, and there is no busy tone.
+- **Over Wi-Fi Direct you hear only your selected channel and Dual Watch B.** Always-listen channels, channel-name updates and the MeshRelay app's Wi-Fi Direct channels (200 to 239) are not carried over Wi-Fi Direct.
+- **Encrypted channels over Wi-Fi Direct and the local network work only when every phone has the same encryption setting and key for that channel.** A phone without the key hears nothing on that channel.
+- **Do not run Wi-Fi Direct in both the MeshRelay app and the plugin on the same phone.** The phone is then on the mesh twice and plays each transmission twice. Use Wi-Fi Direct or Automatic in only one of them.
+- **In Automatic mode, a Wi-Fi network that appears after MeshRelay started can be picked up late** for local-network talk.
+- **Emergency position and correctly labelled group audio need a newer server version.** Current servers ignore the position the plugin sends with an emergency, so dispatch and TAK see the alert without it. Audio from an ad-hoc group can play as your selected channel when you are not on the group channel.
+- **Removing an ad-hoc group you did not create only removes it from your list.** The server keeps you a member until you disconnect.
+- **Full Duplex stops after 2 minutes**, the maximum length of one transmission.
+- **With both MeshRelay plugins loaded, a radio-channel marker shows two play buttons**, one from each plugin. Load only one of the two plugins.
+- **Android switches the accessibility service off when the plugin is updated.** Turn it back on after an update if you use it.
+- **Text messages are not supported.** Use ATAK's chat.
+- MeshRelay is not a replacement for calling 911 or for your agency's primary radio system.
+
+## What's new in V3.3 (plugin version 1.2)
+
+- **Wi-Fi Direct and Automatic connection modes**, compatible with the MeshRelay app.
+- **Emergencies:** raise an emergency from the plugin (with a 3-second countdown), optional open mic, EMERGENCY hardware button.
+- **Dispatch:** unit status, channel history with transcripts.
+- **Channels:** always-listen, Dual Watch with the server, selected channel priority, ad-hoc groups, listen-only channels, agency channel names, up to 50 agency channels.
+- **Hardware PTT:** several buttons per role, Samsung XCover button setting, vendor PTT buttons, Klein USB shoulder mic, Button diagnostics. Hardware key presses are written to the phone's system log only for your assigned buttons (version 1.1 logged every key its accessibility service saw).
+- **Audio:** no call mode, a queued tone, smoother playback on unstable networks.
+- **Sign-in and reconnect:** retries after a failed first connection; radio-channel markers are checked against the server you are signed in to; the password is never saved unencrypted (without encrypted storage on the phone, you sign in again after ATAK restarts).
+- **About MeshRelay** in Settings, with the licence, privacy note and open-source licences.
+
+## Licence
+
+The MeshRelay ATAK Plugin is closed source. It is free to use, and you may redistribute unmodified copies of the published APKs (for example in a plugin catalogue or MDM) as long as the licence and notices go with them and no fee is charged for the plugin. See [LICENSE](LICENSE) for the full terms, including the warranty disclaimer. Parts of the plugin derived from the TAK SDK plugin template remain under the TAK Software License Agreement; see [NOTICE.md](NOTICE.md). The same texts are in the plugin under Settings > About MeshRelay.
+
+## Privacy
+
+The plugin has no analytics, advertising or crash reporting, and sends no routine position reports. See [PRIVACY.md](PRIVACY.md) for what is sent where and what each permission is used for.
+
+## Third-party software
+
+The plugin uses open-source components under their own licences, and Google Play services under Google's terms. See [THIRD_PARTY_LICENSES.txt](THIRD_PARTY_LICENSES.txt).
+
+## Support
+
+Report problems and ask questions on the [Issues](https://github.com/RyanR3/MeshRelayTAK/issues) page. For accounts, channels or server problems, contact your agency's MeshRelay administrator.
+
+## Trademarks
+
+ATAK and TAK are trademarks of the TAK Product Center. MeshRelay is not affiliated with or endorsed by the TAK Product Center, Google, Samsung or any radio or accessory manufacturer. Samsung and XCover are trademarks of their owner.
