@@ -1,6 +1,6 @@
 MESHRELAY ATAK PLUGIN PRIVACY NOTE
 
-This note describes what the MeshRelay ATAK Plugin (plugin version 1.2) does with your data. It is published by R3 Systems, the maker of the plugin. The plugin itself sends nothing to R3 Systems: it talks only to the MeshRelay server it is set up with and to other MeshRelay phones on your local network or in radio range. Who can see your data depends on who runs that server. Most servers are run by the agency that uses them. Where R3 Systems hosts the server for an agency, R3 Systems is that server's operator.
+This note describes what the MeshRelay ATAK Plugin (plugin version 1.3) does with your data. It is published by R3 Systems, the maker of the plugin. The plugin itself sends nothing to R3 Systems: it talks only to the MeshRelay server it is set up with and to other MeshRelay phones on your local network or in radio range. Who can see your data depends on who runs that server. Most servers are run by the agency that uses them. Where R3 Systems hosts the server for an agency, R3 Systems is that server's operator.
 
 IN SHORT
 
@@ -15,7 +15,9 @@ The MeshRelay server your agency configures. Its operator receives:
 - your voice transmissions and your channel activity (which channels you join, listen to and talk on, Direct Talk calls, ad-hoc groups you create or disband, and your answers to group invitations);
 - your unit status (for example Available or En route);
 - emergency alerts you raise. An alert carries one position: where ATAK shows your own marker when the alert is sent. The plugin repeats the alert, reading that position again, until the server confirms it, and sends no position after that;
-- your requests for a channel's history: the list of recent transmissions, their recordings and their transcripts.
+- your requests for a channel's history: the list of recent transmissions, their recordings and their transcripts;
+- your searches in Find channels: the text you type, or the area you pick, is sent with your callsign to the server you are signed in to, which answers with the shared channels that match;
+- the shared channels you keep: after every sign-in, and when the server says its list of shared channels changed, the plugin sends the ids of the shared channels you keep so the server can confirm they are still available to you. Selecting a shared channel or turning on always-listen for it tells the server, as for any other channel, and the server then sends you its audio.
 
 The server can record transmissions and create transcripts. How long recordings and transcripts are kept is decided by the server's operator under their own policy.
 
@@ -35,6 +37,14 @@ Phones in range (Wi-Fi Direct and Automatic modes). These modes link phones dire
 
 Emergencies from others. Emergency alerts from your server are shown in ATAK, with Locate to move the map to the caller's position when the alert includes one.
 
+Shared-channel and area map markers. These markers come from the TAK server ATAK is connected to, not from the plugin, and the plugin sends no markers. A marker arriving changes nothing. When you open a shared-channel marker's menu, and only if the marker names the MeshRelay server you are signed in to, the plugin asks that server whether the channel is available to you (it sends the channel's id). The plugin acts on a marker only when you press one of its buttons, and only if the marker belongs to the server you are signed in to and that server confirmed the channel:
+- Listen tells the server to send you that channel's audio, and Stop tells it to stop. Listening from a marker is not saved: it ends when you sign out or change server, or when the server withdraws the channel.
+- Make my channel keeps the shared channel (see What stays on the phone) and selects it, which tells the server as any channel change does.
+- Channels in an area opens Find channels for that area, which sends the area's name to the server as a search.
+While you listen to a shared channel, its marker shows "(listening)" after its name on your phone only. That label is removed from anything ATAK sends from the phone.
+
+Joins refused by the server. If the server refuses to join this phone (for example because your callsign is the name of another account), the plugin shows the server's reason on screen. It sends nothing extra for this.
+
 PERMISSIONS AND WHAT THEY ARE USED FOR
 
 - Microphone: Transmitting voice when you press PTT, while Full Duplex is on, and the optional open mic after you raise an emergency.
@@ -51,7 +61,7 @@ PERMISSIONS AND WHAT THEY ARE USED FOR
 
 WHAT STAYS ON THE PHONE
 
-- Settings, channels, saved server channels, channel keys and your unit status are stored on the phone in ATAK's private storage. Your server password, the device key and channel keys are stored encrypted (Android EncryptedSharedPreferences). If the phone's encrypted storage cannot be opened, none of them is saved: the password or device key is kept in memory only until ATAK closes, and you sign in again the next time. The plugin never saves the password unencrypted. A password that an older version of the plugin kept in its ordinary settings is removed from there when the plugin starts (it is moved into the encrypted storage when that can be opened).
+- Settings, channels, saved server channels, the shared channels you keep (a separate list for each server sign-in), channel keys and your unit status are stored on the phone in ATAK's private storage. Your server password, the device key and channel keys are stored encrypted (Android EncryptedSharedPreferences). If the phone's encrypted storage cannot be opened, none of them is saved: the password or device key is kept in memory only until ATAK closes, and you sign in again the next time. The plugin never saves the password unencrypted. A password that an older version of the plugin kept in its ordinary settings is removed from there when the plugin starts (it is moved into the encrypted storage when that can be opened).
 - The Wi-Fi network name (SSID) and IP address shown on the plugin's main screen are read from the phone only to show them there. The plugin does not store or send them.
 - Audio the phone itself received for a channel's History is kept in memory only, up to 20 transmissions per channel, and is gone when ATAK closes. It is shown when the server's history is not available. History from the server is fetched from the server when you open it.
 - Like most Android apps, the plugin writes diagnostic messages to the phone's system log, which stays on the phone. It leaves the phone only if you share it yourself (Settings > Logs > Share).

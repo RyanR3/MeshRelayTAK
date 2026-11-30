@@ -13,20 +13,21 @@ Use one plugin or the other, not both: see [Known limits](#known-limits).
 
 ## Download
 
-**Latest release: [V3.3](https://github.com/RyanR3/MeshRelayTAK/releases/latest)** (plugin version 1.2). There is one APK per ATAK version. Install the one that matches the ATAK on the phone:
+**Latest release: [V3.4](https://github.com/RyanR3/MeshRelayTAK/releases/latest)** (plugin version 1.3). There is one APK per ATAK version. Install the one that matches the ATAK on the phone:
 
 | Plugin APK | ATAK version |
 |---|---|
-| `ATAK-Plugin-MeshRelay-1.2--5.6.0-civ-release.apk` | ATAK-CIV **5.6.x** |
-| `ATAK-Plugin-MeshRelay-1.2--5.7.0-civ-release.apk` | ATAK-CIV **5.7.x** |
-| `ATAK-Plugin-MeshRelay-1.2--5.8.0-civ-release.apk` | ATAK-CIV **5.8.x** |
+| `ATAK-Plugin-MeshRelay-1.3--5.6.0-civ-release.apk` | ATAK-CIV **5.6.x** |
+| `ATAK-Plugin-MeshRelay-1.3--5.7.0-civ-release.apk` | ATAK-CIV **5.7.x** |
+| `ATAK-Plugin-MeshRelay-1.3--5.8.0-civ-release.apk` | ATAK-CIV **5.8.x** |
 
 All three are signed release builds from the tak.gov third-party plugin pipeline.
 
 ## Requirements
 
 - **Official ATAK-CIV 5.6, 5.7 or 5.8**, from the Google Play Store or tak.gov. The plugin is tak.gov-signed, so it loads only on official ATAK builds. It will not load on a developer (SDK) build of ATAK.
-- For server features (sign-in, server and agency channels, always-listen, ad-hoc groups, unit status, emergencies, history, radio channels on the map): a [MeshRelay Server](https://github.com/RyanR3/MeshRelayServer) account, run by your agency or hosted for it by R3 Systems.
+- For server features (sign-in, server and agency channels, always-listen, ad-hoc groups, unit status, emergencies, history, shared channels, channels on the map): a [MeshRelay Server](https://github.com/RyanR3/MeshRelayServer) account, run by your agency or hosted for it by R3 Systems.
+- Shared channels need MeshRelay Server v4.12.0 or later. The Listen, Stop, Make my channel and area buttons on shared-channel and area map markers need MeshRelay Server v4.13.0 or later.
 - Without a server, the plugin can still talk to other MeshRelay users on the same Wi-Fi or LAN, or to MeshRelay phones in range over Wi-Fi Direct.
 - For Wi-Fi Direct and Automatic modes: Google Play services on the phone.
 
@@ -35,7 +36,7 @@ All three are signed release builds from the tak.gov third-party plugin pipeline
 1. Download the APK for your ATAK version (see the table above) on the phone.
 2. Open the file to install it. If Android asks, allow your browser or file manager to install unknown apps. Your MDM can also deploy it.
 3. In ATAK, open **Plugins** and load **MeshRelay** if it is not loaded automatically. The MeshRelay button appears on the ATAK toolbar.
-4. Open MeshRelay from the toolbar, then Settings, and choose a connection mode. For a server, scan the one-time QR code from your server's dashboard, or enter the server address, your username and password.
+4. Open MeshRelay from the toolbar, then Settings, and choose a connection mode. For a server, scan the one-time QR code from your server's dashboard, or enter the server address, your username and password. A server QR code keeps the Server or Automatic mode you chose and otherwise switches to Automatic.
 
 **Updating:** install the new APK over the old one. Each ATAK version's build has its own version code, so an MDM such as Samsung Knox accepts it as an update.
 
@@ -50,7 +51,6 @@ All three are signed release builds from the tak.gov third-party plugin pipeline
 - **Automatic**: the server (when one is set up and reachable), the local network and Wi-Fi Direct at once. Each transmission plays once, whichever way it arrives.
 
 ### Network
-- **Network interface** (Settings): choose which network the local-network mode uses: Auto (recommended), ZeroTier, Wi-Fi or VPN. Auto picks one by itself; the others are for phones on more than one network at once.
 - **Network panel** on the main screen: the name of the Wi-Fi network the phone is on, the phone's Wi-Fi IP address, and how many MeshRelay users are active. It shows "--" when the phone is not on Wi-Fi.
 
 ### Voice
@@ -62,6 +62,7 @@ All three are signed release builds from the tak.gov third-party plugin pipeline
 - Mixing of simultaneous talkers, a jitter buffer and reordering for unstable networks.
 - Full Duplex option.
 - Loudspeaker or earpiece, and Bluetooth and USB audio devices.
+- Volume slider that follows the phone's real playback volume and goes all the way down to 0. Emergency audio is not turned down by the slider.
 
 ### Audio behaviour
 - No call mode: received audio plays without switching the phone into a phone call, so ATAK's own sounds and your media volume are left alone. A Bluetooth headset's microphone link is opened only while you transmit.
@@ -74,6 +75,7 @@ All three are signed release builds from the tak.gov third-party plugin pipeline
 - Agency and mutual-aid channels from the server, with the names your agency gives them.
 - Ad-hoc groups: create a group with chosen members, accept or decline invitations, and remove groups (a group you created is deleted for all members).
 - Listen-only channels (broadcast channels, where only the broadcaster talks, and the server's EMERGENCY channel) are marked, and the plugin does not transmit on them.
+- Shared channels (server mode): open **Find channels** to search the channels other agencies share, by name or by area, and add the ones you need to your channel list. Select a shared channel to talk on it, or turn on always-listen for it. The plugin checks with the server after every sign-in that the shared channels you kept are still available to you.
 - History: recent transmissions on a channel, with transcripts when your agency has transcription on, and replay. When the server's history is not available, the plugin shows what this phone heard.
 
 ### Dispatch and emergencies (server mode)
@@ -83,11 +85,14 @@ All three are signed release builds from the tak.gov third-party plugin pipeline
 - An EMERGENCY hardware button can open the same countdown, only while ATAK is in front. It never sends without the countdown.
 - Emergency alerts from others: an alert tone and a dialog with Locate, which moves the map to the caller's position when the alert includes one.
 
-### Radio channels on the map
+### Channels on the map
 - A radio (LMR) channel bridged by the MeshRelay server can appear in ATAK as a map marker.
 - Tap the marker and press play in its radial menu to listen in the background; press stop to end.
 - The marker shows "(listening)" and a blue ring pulses around it while audio is coming through.
 - Listen-only, through your MeshRelay sign-in. Play is offered only on markers from the server you are signed in to.
+- Shared-channel markers: tap the marker for **Listen** / **Stop** (hear the channel without changing your selected channel) and **Make my channel** (add it to your list and select it). The marker shows "(listening)" on your phone while you listen.
+- Area markers: a button that opens Find channels with the shared channels in that area.
+- Marker buttons act only on markers from the server you are signed in to, and only after that server confirms the channel is available to you.
 
 ### Hardware PTT buttons
 - Headset and Falcom-style media buttons, volume keys, the Samsung XCover key, rugged-phone and accessory PTT buttons that send vendor PTT broadcasts, and the Klein USB shoulder mic (read directly over USB for true press-and-hold).
@@ -102,6 +107,9 @@ All three are signed release builds from the tak.gov third-party plugin pipeline
 - Secure sign-in to the server, with the server's identity checked on every connection.
 - QR sign-in: scan the one-time code from the server dashboard; the plugin keeps the device key the server issues.
 - Your password, device key and channel keys are stored encrypted on the phone, never in plain storage. If the phone's encrypted storage cannot be opened, they are not saved: the password lasts until ATAK closes and you sign in again the next time.
+
+### Status
+- When the server refuses to join this phone, for example because your callsign is the name of another account, the status line says **Not joined** with the server's reason, instead of looking connected. The floating PTT button then does not show LIVE when you press it.
 
 ### Plugin window
 - Minimize (-) hides the window and keeps MeshRelay running.
@@ -123,6 +131,19 @@ Text messaging is not part of the plugin: use ATAK's own chat.
 - **Android switches the accessibility service off when the plugin is updated.** Turn it back on after an update if you use it.
 - **Text messages are not supported.** Use ATAK's chat.
 - MeshRelay is not a replacement for calling 911 or for your agency's primary radio system.
+
+## What's new in V3.4 (plugin version 1.3)
+
+- **Shared channels:** Find channels searches the channels other agencies share, by name or by area, and adds them to your channel list (MeshRelay Server v4.12.0 or later).
+- **Shared-channel and area markers on the map:** Listen, Stop and Make my channel on a shared-channel marker, and the channels in an area from an area marker (MeshRelay Server v4.13.0 or later).
+- **"Not joined" status:** when the server refuses to join this phone (for example, your callsign is the name of another account), the status line shows the server's reason, and the floating PTT button no longer shows LIVE on a refused press.
+- **Volume slider:** follows the phone's real playback volume and goes down to 0. Emergency audio is not turned down by the slider.
+- **One-time QR sign-in now keeps working.** In 1.2, leaving Settings after scanning a one-time QR code could put the used QR code back in place of the sign-in key the server had just issued, so the next sign-in was refused and a new QR code was needed. Settings now only saves what you type or scan, and shows the issued key (masked) once the server has sent it.
+- **A server QR code switches to Automatic mode** instead of Server, unless you had already chosen Server or Automatic (the same as the MeshRelay app).
+- **A refused sign-in is not repeated.** Changing an unrelated setting while signed out no longer sends the same refused password again, and you get one message instead of one per change. Change the address, username, agency or password, scan a new QR code, or turn MeshRelay off and on to try again.
+- **Fewer reconnects:** leaving Settings without changing anything no longer restarts the connection, and a QR scan restarts it once.
+- **Clearer Automatic status line:** the local network shows "LAN off" (no Wi-Fi or local network), "LAN ready" (on the network, no other MeshRelay phone heard yet) or "LAN up" (another MeshRelay phone heard), instead of "LAN down" whenever no one else was on the same Wi-Fi.
+- **The network interface setting is gone.** The plugin picks the network for the local network mode by itself: the Wi-Fi or wired network the phone is using, then Wi-Fi, wired/USB or hotspot, and a VPN or ZeroTier network only when there is nothing else. It never uses mobile data.
 
 ## What's new in V3.3 (plugin version 1.2)
 
