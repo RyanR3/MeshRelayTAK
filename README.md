@@ -124,7 +124,7 @@ Text messaging is not part of the plugin: use ATAK's own chat.
 - **Encrypted channels over Wi-Fi Direct and the local network work only when every phone has the same encryption setting and key for that channel.** A phone without the key hears nothing on that channel.
 - **Do not run Wi-Fi Direct in both the MeshRelay app and the plugin on the same phone.** The phone is then on the mesh twice and plays each transmission twice. Use Wi-Fi Direct or Automatic in only one of them.
 - **In Automatic mode, a Wi-Fi network that appears after MeshRelay started can be picked up late** for local-network talk.
-- **Emergency position and correctly labelled group audio need a newer server version.** Current servers ignore the position the plugin sends with an emergency, so dispatch and TAK see the alert without it. Audio from an ad-hoc group can play as your selected channel when you are not on the group channel.
+- **Emergency position needs MeshRelay server v4.10.0 or later.** Older servers ignore the position the plugin sends with an emergency, so dispatch and TAK see the alert without it. On some server versions, audio from an ad-hoc group can play as your selected channel when you are not on the group channel.
 - **Removing an ad-hoc group you did not create only removes it from your list.** The server keeps you a member until you disconnect.
 - **Full Duplex stops after 2 minutes**, the maximum length of one transmission.
 - **With both MeshRelay plugins loaded, a radio-channel marker shows two play buttons**, one from each plugin. Load only one of the two plugins.
