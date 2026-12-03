@@ -8,7 +8,7 @@ The plugin is distributed for use with the TAK Software (ATAK-CIV and the TAK SD
 
 The plugin was started from the plugin template that ships with the TAK SDK. The parts listed below were derived from that template. They remain under the TAK Software License Agreement, and R3 Systems' licence covers only its changes to them. All other parts of the plugin are original work of R3 Systems.
 
-Parts derived from the TAK SDK plugin template (paths in the plugin's source, for plugin version 1.2):
+Parts derived from the TAK SDK plugin template (paths in the plugin's source, for plugin version 1.5):
 
 | Part | Notes |
 |---|---|
@@ -21,7 +21,7 @@ Parts derived from the TAK SDK plugin template (paths in the plugin's source, fo
 | `app/src/main/res/xml/com_android_vending_archive_opt_out.xml` | Template file |
 | `app/src/gov/res/values/strings.xml` | Template file |
 | `app/src/test/java/com/atakmap/android/test/ExampleTest.java` | Template unit test (not part of the plugin APK) |
-| `app/build.gradle`, `build.gradle`, `settings.gradle`, `gradle.properties`, `gradle/versions.gradle`, `gradle/typst.gradle`, `template.local.properties` | Template build files (adapted) |
+| `app/build.gradle`, `build.gradle`, `settings.gradle`, `gradle.properties`, `gradle/versions.gradle`, `template.local.properties` | Template build files (adapted) |
 | `app/proguard-gradle.txt`, `app/proguard-gradle-repackage.txt` | Template ProGuard configuration (adapted) |
 
 The plugin's build uses the Gradle Wrapper (`gradlew`, `gradlew.bat`, `gradle/wrapper/`), which is licensed under the Apache License, Version 2.0, and is not part of the plugin APK.

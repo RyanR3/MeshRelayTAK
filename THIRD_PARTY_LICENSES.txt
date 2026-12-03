@@ -1,7 +1,7 @@
 MeshRelay ATAK Plugin - Third-party software notices
 ====================================================
 
-The MeshRelay ATAK Plugin (plugin version 1.2) includes the open-source and
+The MeshRelay ATAK Plugin (plugin version 1.5) includes the open-source and
 third-party components listed below. This list was produced from the
 plugin's resolved release runtime classpath (Gradle civReleaseRuntimeClasspath)
 and checked against the files inside the plugin's release APK. Each component

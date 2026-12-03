@@ -13,13 +13,13 @@ Use one plugin or the other, not both: see [Known limits](#known-limits).
 
 ## Download
 
-**Latest release: [V3.4](https://github.com/RyanR3/MeshRelayTAK/releases/latest)** (plugin version 1.3). There is one APK per ATAK version. Install the one that matches the ATAK on the phone:
+**Latest release: [V3.5](https://github.com/RyanR3/MeshRelayTAK/releases/latest)** (plugin version 1.5). There is one APK per ATAK version. Install the one that matches the ATAK on the phone:
 
 | Plugin APK | ATAK version |
 |---|---|
-| `ATAK-Plugin-MeshRelay-1.3--5.6.0-civ-release.apk` | ATAK-CIV **5.6.x** |
-| `ATAK-Plugin-MeshRelay-1.3--5.7.0-civ-release.apk` | ATAK-CIV **5.7.x** |
-| `ATAK-Plugin-MeshRelay-1.3--5.8.0-civ-release.apk` | ATAK-CIV **5.8.x** |
+| `ATAK-Plugin-MeshRelay-1.5--5.6.0-civ-release.apk` | ATAK-CIV **5.6.x** |
+| `ATAK-Plugin-MeshRelay-1.5--5.7.0-civ-release.apk` | ATAK-CIV **5.7.x** |
+| `ATAK-Plugin-MeshRelay-1.5--5.8.0-civ-release.apk` | ATAK-CIV **5.8.x** |
 
 All three are signed release builds from the tak.gov third-party plugin pipeline.
 
@@ -131,6 +131,28 @@ Text messaging is not part of the plugin: use ATAK's own chat.
 - **Android switches the accessibility service off when the plugin is updated.** Turn it back on after an update if you use it.
 - **Text messages are not supported.** Use ATAK's chat.
 - MeshRelay is not a replacement for calling 911 or for your agency's primary radio system.
+
+## What's new in V3.5 (plugin version 1.5)
+
+Plugin 1.5 needs **MeshRelay Server v4.7.0 or later** and is the version to use with MeshRelay Server v4.15.0. It includes the changes of plugin 1.4, which was not released on its own.
+
+- **Encrypted sign-in only.** The plugin now signs in only with MeshRelay's encrypted sign-in and sends nothing in plain text, before or after signing in. The old unencrypted sign-in is gone completely, including the fallback that used it when a server did not answer the encrypted one: someone on the network path could block the encrypted sign-in to push the plugin onto the old one, whose password proof can be cracked offline. Anything the plugin receives that is not part of the encrypted sign-in or of the encrypted session is dropped. This needs **MeshRelay Server v4.7.0 or later**, and it is required for servers that have dropped the old sign-in. When a server does not answer, the plugin keeps retrying on its usual schedule and says that the server did not answer and may need updating. When a server needs a newer client, the plugin shows the server's message ("This server needs MeshRelay ...") as it is, does not ask you to check your password, and does not retry until the settings change or the plugin is updated.
+- **The server key from the QR code is now pinned.** A server QR code from the MeshRelay dashboard carries the server's identity key. Until now the plugin ignored it and trusted whatever key the server showed at the first sign-in. The plugin now saves the key from the QR code before it signs in, so it signs in only to the server that holds that key. Scanning a server QR code now shows the server, the username, the agency and the start of the server key's fingerprint, and applies them only when you confirm.
+- **Server key fingerprints.** Settings shows the start of the saved server key's fingerprint, to compare with the server dashboard. At the first sign-in to a server without a QR code, the plugin saves the server's key and shows its fingerprint once. If a server later shows a different key, the plugin refuses to sign in and shows both fingerprints.
+- **Forget server key.** A new button in Settings (under the server settings) forgets the saved key of the configured server, after a confirmation. Use it only when the server was reinstalled or moved on purpose; scanning the server's QR code again is the safer way, since it carries the right key.
+- **Large-agency rosters.** With a server that supports it, the list of online units now arrives in pages and then as changes only, so agencies with thousands of units get a complete list without the server sending the whole list again and again. Direct Talk has a filter box, and the member list in Create Group is a scrolling list with a filter, so both stay quick with thousands of names. Older servers keep sending the list as before.
+- Presence on the server now comes only from the server's list of online units. The plugin no longer uses other units' relayed heartbeats for it.
+- Version 1.5 sends one new thing to the MeshRelay server: it asks the server for a fresh copy of the online-units list when its copy is out of date. The request carries only the version number of the list it has. The privacy note is updated to describe this, the encrypted-only sign-in and the saved server key.
+
+**From plugin 1.4 (first released here):**
+
+- **Emergency alerts from others stay up while they are active.** In 1.3 an alert from another unit disappeared from the phone after 10 minutes, even when the server still had that emergency open. An alert now stays until the server clears it, or until 35 minutes have passed without the server sending it again or any emergency-channel audio from that unit. Hide still hides it on your phone only.
+- **Emergencies from other agencies:** when the server sends the emergency of a unit from another agency that shares a mutual-aid or shared channel with you, the plugin shows it as "callsign [Agency]" (MeshRelay Server v4.14 or later).
+- **Local network and Wi-Fi Direct ignore the MeshRelay app's direct alerts.** The MeshRelay app's channel announcements and emergency alerts sent directly between phones are not plugin features. In 1.3 they could be taken for unencrypted audio and clear an encrypted channel's lockout icon. The plugin now drops them before anything else; emergencies reach the plugin only through the server.
+- **The local network never uses a VPN or mobile data.** Local network talk goes out only over Wi-Fi, a wired (USB or Ethernet) link or a hotspot. It never uses a VPN or overlay network (such as ZeroTier, WireGuard or Tailscale) or the mobile network; with none of those links up, nothing is sent to the local network. The server connection still uses the phone's default network, VPN included.
+- **Server-only controls follow the connection mode.** The unit status button (Available, Busy and the others, with EMERGENCY) is shown only when MeshRelay uses a server, and now appears as soon as you sign in, without closing and reopening the plugin window. It is hidden again when you leave server mode. The Dual Watch button also shows the right state after MeshRelay is turned off with X and on again.
+- **Microphone permission is asked for properly.** The plugin's microphone runs under the plugin's own permission, not ATAK's. When the plugin had no microphone permission (for example after a reinstall), pressing PTT could make the plugin stop again and again ("MeshRelay keeps stopping"). The plugin now checks first, asks for the permission when you open the plugin window or press PTT (once per opening), and shows a message instead of stopping.
+- Version 1.4 sends nothing new. The privacy note is updated to describe the emergency and local network changes above.
 
 ## What's new in V3.4 (plugin version 1.3)
 
